@@ -1,0 +1,11 @@
+services:
+
+  database:
+    container_name: database
+    image: postgres:19
+    environment:
+      POSTGRES_PASSWORD: password
+    ports:
+      - 5432:5432
+    volumes:
+      - /tmp/database/data:/var/lib/postgresql

@@ -6,18 +6,22 @@ export default function Home() {
 
   const rooms = [1, 2, 3];
   const channels = [1, 2, 3];
-  const chat = [1, 2, 3];
+  const chat = [
+    "lorem ipsum dolor sit amet",
+    "consectetur adipiscing elit",
+    "sed do eiusmod tempor incididunt ut labore et dolore magna aliqua",
+  ];
   const members = [1, 2, 3];
 
   return (
-    <div className="border-2 grid grid-cols-8  h-dvh">
+    <div className=" grid grid-cols-8 h-dvh">
       <div className="bg-gray-900 ">
         <Lists rooms={rooms ?? []} />
       </div>
       <div className="bg-gray-700 col-span-2 ">
         <Lists channels={channels ?? []} />
       </div>
-      <div className="col-span-4 bg-gray-300 ">
+      <div className="col-span-4 bg-gray-800 ">
         <Lists chat={chat ?? []} />
       </div>
       <div className=" bg-gray-950 ">

@@ -1,10 +1,10 @@
 "use client";
 import Floatbutton from "./ui/FloatActionButton";
-
+import TextField from "./ui/TextField";
 interface ListsProps {
   rooms?: number[];
   channels?: number[];
-  chat?: number[];
+  chat?: string[];
   members?: number[];
 }
 
@@ -27,7 +27,7 @@ const Lists = ({ rooms, channels, chat, members }: ListsProps) => {
 
       {channels && <h2>Channels</h2>}
       {channels && (
-        <>
+        <div>
           <div className="m-4">
             {channels?.map((channel) => (
               <div className="mb-2" key={channel}>
@@ -36,7 +36,14 @@ const Lists = ({ rooms, channels, chat, members }: ListsProps) => {
             ))}
           </div>
           <Floatbutton name="Add Channel" />
-        </>
+          <div className="mt-80 flex">
+            {/* fix positioning */}
+            <h1 className="text-xl font-bold">UserName</h1>
+            <button className="bg-blue-500 text-white px-4 py-2 rounded">
+              settings?
+            </button>
+          </div>
+        </div>
       )}
 
       {chat && <h2>Chat</h2>}
@@ -49,7 +56,9 @@ const Lists = ({ rooms, channels, chat, members }: ListsProps) => {
               </div>
             ))}
           </div>
-          <Floatbutton name="Add Chat" />
+          <div className="m-4">
+            <TextField label="New Chat" value="" onChange={() => {}} />
+          </div>
         </>
       )}
       {members && <h2>Members</h2>}

@@ -1,0 +1,17 @@
+services:
+
+  database:
+    container_name: database
+    image: postgres:19
+    environment:
+      POSTGRES_PASSWORD: password
+    ports:
+      - 5432:5432
+    volumes:
+      - ./tmp/colab/database/data:/var/lib/postgresql
+
+  cache:
+    container_name: cache
+    image: redis:8.12.2
+    ports:
+      - 6379:6379

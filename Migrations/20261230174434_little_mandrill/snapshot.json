@@ -1,0 +1,728 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "c4813eff-3ddb-4b62-a5bb-cb8e9c35be3d",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "realm_channels"
+      ],
+      "writes": [
+        "s|tbl|public.realm_channels",
+        "n|tbl|public.realm_channels",
+        "e|tbl|public.realm_channels",
+        "n|rel|public.realm_channels",
+        "n|type|public.realm_channels",
+        "n|rel|public.realm_channels_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "realm_messages"
+      ],
+      "writes": [
+        "s|tbl|public.realm_messages",
+        "n|tbl|public.realm_messages",
+        "e|tbl|public.realm_messages",
+        "n|rel|public.realm_messages",
+        "n|type|public.realm_messages",
+        "n|rel|public.realm_messages_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "realms"
+      ],
+      "writes": [
+        "s|tbl|public.realms",
+        "n|tbl|public.realms",
+        "e|tbl|public.realms",
+        "n|rel|public.realms",
+        "n|type|public.realms",
+        "n|rel|public.realms_pkey",
+        "n|rel|public.realms_username_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "user_friends"
+      ],
+      "writes": [
+        "s|tbl|public.user_friends",
+        "n|tbl|public.user_friends",
+        "e|tbl|public.user_friends",
+        "n|rel|public.user_friends",
+        "n|type|public.user_friends",
+        "n|rel|public.user_friends_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "user_realms"
+      ],
+      "writes": [
+        "s|tbl|public.user_realms",
+        "n|tbl|public.user_realms",
+        "e|tbl|public.user_realms",
+        "n|rel|public.user_realms",
+        "n|type|public.user_realms",
+        "n|rel|public.user_realms_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "users"
+      ],
+      "writes": [
+        "s|tbl|public.users",
+        "n|tbl|public.users",
+        "e|tbl|public.users",
+        "n|rel|public.users",
+        "n|type|public.users",
+        "n|rel|public.users_pkey",
+        "n|rel|public.users_username_key",
+        "n|rel|public.users_email_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "realm_channels"
+      ],
+      "writes": [
+        "s|fk|public.realm_channels.realm_channels_realm_id_realms_id_fkey",
+        "n|fk|public.realm_channels.realm_channels_realm_id_realms_id_fkey",
+        "e|fk|public.realm_channels.realm_channels_realm_id_realms_id_fkey",
+        "n|con|public.realm_channels.realm_channels_realm_id_realms_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.realm_channels",
+        "n|sch|public",
+        "n|tbl|public.realms",
+        "n|sch|public",
+        "n|col|public.realm_channels.realm_id",
+        "n|col|public.realms.id",
+        "e|uniqueness|public.realms.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "realm_messages"
+      ],
+      "writes": [
+        "s|fk|public.realm_messages.realm_messages_ez5QPZuwOdyd_fkey",
+        "n|fk|public.realm_messages.realm_messages_ez5QPZuwOdyd_fkey",
+        "e|fk|public.realm_messages.realm_messages_ez5QPZuwOdyd_fkey",
+        "n|con|public.realm_messages.realm_messages_ez5QPZuwOdyd_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.realm_messages",
+        "n|sch|public",
+        "n|tbl|public.realm_channels",
+        "n|sch|public",
+        "n|col|public.realm_messages.realm_id",
+        "n|col|public.realm_messages.channel_name",
+        "n|col|public.realm_channels.realm_id",
+        "n|col|public.realm_channels.name",
+        "e|uniqueness|public.realm_channels.name.realm_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "user_friends"
+      ],
+      "writes": [
+        "s|fk|public.user_friends.user_friends_user_id_users_id_fkey",
+        "n|fk|public.user_friends.user_friends_user_id_users_id_fkey",
+        "e|fk|public.user_friends.user_friends_user_id_users_id_fkey",
+        "n|con|public.user_friends.user_friends_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.user_friends",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.user_friends.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "user_friends"
+      ],
+      "writes": [
+        "s|fk|public.user_friends.user_friends_friend_id_users_id_fkey",
+        "n|fk|public.user_friends.user_friends_friend_id_users_id_fkey",
+        "e|fk|public.user_friends.user_friends_friend_id_users_id_fkey",
+        "n|con|public.user_friends.user_friends_friend_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.user_friends",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.user_friends.friend_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "user_realms"
+      ],
+      "writes": [
+        "s|fk|public.user_realms.user_realms_user_id_users_id_fkey",
+        "n|fk|public.user_realms.user_realms_user_id_users_id_fkey",
+        "e|fk|public.user_realms.user_realms_user_id_users_id_fkey",
+        "n|con|public.user_realms.user_realms_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.user_realms",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.user_realms.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "user_realms"
+      ],
+      "writes": [
+        "s|fk|public.user_realms.user_realms_realm_id_realms_id_fkey",
+        "n|fk|public.user_realms.user_realms_realm_id_realms_id_fkey",
+        "e|fk|public.user_realms.user_realms_realm_id_realms_id_fkey",
+        "n|con|public.user_realms.user_realms_realm_id_realms_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.user_realms",
+        "n|sch|public",
+        "n|tbl|public.realms",
+        "n|sch|public",
+        "n|col|public.user_realms.realm_id",
+        "n|col|public.realms.id",
+        "e|uniqueness|public.realms.id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "realm_channels",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "realm_messages",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "realms",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "user_friends",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "user_realms",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "users",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "table": "realm_channels",
+      "name": "realm_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "realm_channels",
+      "name": "name",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "realm_messages",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "realm_messages_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "realm_messages",
+      "name": "text",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "realm_messages",
+      "name": "realm_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "realm_messages",
+      "name": "channel_name",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "realms",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "realms_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "realms",
+      "name": "username",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_friends",
+      "name": "user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_friends",
+      "name": "friend_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_realms",
+      "name": "user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_realms",
+      "name": "realm_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "users_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "username",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "email",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "realm_channels",
+      "name": "realm_channels_realm_id_realms_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "realm_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "realms",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "realm_messages",
+      "name": "realm_messages_ez5QPZuwOdyd_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "realm_id",
+        "channel_name"
+      ],
+      "schemaTo": "public",
+      "tableTo": "realm_channels",
+      "columnsTo": [
+        "realm_id",
+        "name"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "user_friends",
+      "name": "user_friends_user_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "user_friends",
+      "name": "user_friends_friend_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "friend_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "user_realms",
+      "name": "user_realms_user_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "user_realms",
+      "name": "user_realms_realm_id_realms_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "realm_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "realms",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "realm_channels",
+      "name": "realm_channels_pkey",
+      "columns": [
+        "realm_id",
+        "name"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "user_friends",
+      "name": "user_friends_pkey",
+      "columns": [
+        "user_id",
+        "friend_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "user_realms",
+      "name": "user_realms_pkey",
+      "columns": [
+        "user_id",
+        "realm_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "realm_messages",
+      "name": "realm_messages_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "realms",
+      "name": "realms_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "realms",
+      "name": "realms_username_key",
+      "nameExplicit": false,
+      "columns": [
+        "username"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_username_key",
+      "nameExplicit": false,
+      "columns": [
+        "username"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_email_key",
+      "nameExplicit": false,
+      "columns": [
+        "email"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    }
+  ]
+}

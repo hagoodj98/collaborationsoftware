@@ -8,4 +8,10 @@ services:
     ports:
       - 5432:5432
     volumes:
-      - /tmp/database/data:/var/lib/postgresql
+      - ./tmp/colab/database/data:/var/lib/postgresql
+
+  cache:
+    container_name: cache
+    image: redis:8.12.2
+    ports:
+      - 6379:6379

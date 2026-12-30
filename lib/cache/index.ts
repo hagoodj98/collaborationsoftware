@@ -1,26 +1,33 @@
 import { createClient } from "redis"
-import { Session as Session } from "../views"
+import { RealmMessage } from "../views"
 
-const redis = createClient({ url: serverEnv!.REDIS_MAIN_URL })
+const redis = createClient({ url: process.env.REDIS_URL })
+const redisSubscriber = redis.duplicate()
+
 redis.on("error", (err) => {
   console.error("Redis connection failed:", err)
 })
-await redis.connect()
+redisSubscriber.on("error", (err) => {
+  console.error("Redis Subscriber connection failed:", err)
+})
 
-const refreshTokenKey = (sessionID: string) => `refresh_token:${sessionID}`
+await Promise.all([await redis.connect(), await redisSubscriber.connect()])
+console.log("connected")
 
-const queries = {
-  async setRefreshToken(refreshToken: Session): Promise<void> {
-    const key = refreshTokenKey(refreshToken.id)
-    await redis.multi()
-      .hSet(key, refreshToken)
-      .expire(key, serverEnv!.REFRESH_TOKEN_EXPIRATION_SECONDS)
-      .exec()
-  },
 
-  async getRefreshToken(refreshTokenID: string): Promise<Session> {
-    return await redis.hGetAll(refreshTokenKey(refreshTokenID)) as unknown as Session
-  },
+const realmKey = (realmId: string) => `realm:${realmId}:messages`
+
+export async function subscribeToRealmMessages(realmID: string, callback: (msg: RealmMessage) => void) {
+  await redisSubscriber.subscribe(realmKey(realmID), (message) => {
+    const msg: RealmMessage = JSON.parse(message)
+    callback(msg)
+  })
+
+  return () => {
+    redisSubscriber.unsubscribe(realmKey(realmID))
+  }
 }
 
-export default queries
+export async function publishRealmMessage(realmID: string, msg: RealmMessage) {
+  await redis.publish(realmKey(realmID), JSON.stringify(msg))
+}

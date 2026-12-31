@@ -18,6 +18,12 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+## Testing
+
+Run the unit tests with `npm test`. For browser tests, install Chromium once with `npx playwright install chromium`, then run `npm run test:e2e`.
+
+The browser tests start their own development server on port 3107. If a development server is already running, use `E2E_BASE_URL=http://localhost:3000 npm run test:e2e` instead. CI builds the app first and tests the production server.
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More

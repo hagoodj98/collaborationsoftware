@@ -1,23 +1,36 @@
 "use client";
+import { useState, useEffect } from "react";
 import Floatbutton from "./ui/FloatActionButton";
 import TextField from "./ui/TextField";
 interface ListsProps {
   rooms?: number[];
-  channels?: number[];
+  channels?: string[];
   chat?: string[];
-  members?: number[];
+  members?: string[];
+  getRoom?: (room: string) => void;
 }
 
-const Lists = ({ rooms, channels, chat, members }: ListsProps) => {
+const List = ({ rooms, channels, chat, members, getRoom }: ListsProps) => {
+  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    console.log("hellworld");
+    const room = e.currentTarget.id;
+    if (getRoom) {
+      getRoom(room);
+    }
+  };
+
   return (
     <div>
-      {rooms && <h2>Rooms</h2>}
       {rooms && (
         <>
           <div className="m-4">
-            {rooms?.map((room) => (
-              <div className="mb-2" key={room}>
-                <Floatbutton name={`Room ${room}`} />
+            {rooms?.map((roomNum) => (
+              <div className="mb-2" key={roomNum}>
+                <Floatbutton
+                  id={String(roomNum)}
+                  onClick={handleClick}
+                  name={`Room ${roomNum}`}
+                />
               </div>
             ))}
           </div>
@@ -25,7 +38,6 @@ const Lists = ({ rooms, channels, chat, members }: ListsProps) => {
         </>
       )}
 
-      {channels && <h2>Channels</h2>}
       {channels && (
         <div>
           <div className="m-4">
@@ -46,7 +58,6 @@ const Lists = ({ rooms, channels, chat, members }: ListsProps) => {
         </div>
       )}
 
-      {chat && <h2>Chat</h2>}
       {chat && (
         <>
           <div className="m-4">
@@ -61,7 +72,6 @@ const Lists = ({ rooms, channels, chat, members }: ListsProps) => {
           </div>
         </>
       )}
-      {members && <h2>Members</h2>}
       {members && (
         <>
           <div className="m-4">
@@ -78,4 +88,4 @@ const Lists = ({ rooms, channels, chat, members }: ListsProps) => {
   );
 };
 
-export default Lists;
+export default List;
